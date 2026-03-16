@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <div id="loading-screen">
+      <div class="loading-spinner"></div>
+      <p>Loading F1 data…</p>
+    </div>
+
+    <div id="dashboard" class="hidden">
+
+      <header id="race-header">
+        <div class="header-accent"></div>
+        <div class="header-content">
+          <div class="f1-logo">F1</div>
+          <span id="race-country-flag"></span>
+          <span id="race-title-text"></span>
+        </div>
+        <div class="header-line"></div>
+      </header>
+
+      <div class="main-content">
+
+        <!-- Left: Circuit -->
+        <section class="circuit-panel">
+          <h2 id="circuit-name" class="panel-title">—</h2>
+
+          <div class="weather-bar">
+            <div class="weather-item">☁ <span id="weather-air-temp">--°C</span></div>
+            <div class="weather-item">💧 <span id="weather-humidity">--%</span></div>
+            <div class="weather-item">🌡 <span id="weather-track-temp">--°C</span></div>
+          </div>
+
+          <div class="track-map-wrapper">
+            <img id="track-map-img" src="" alt="Track Map">
+            <div id="track-fallback" class="track-fallback" style="display:none">
+              <span>Track map unavailable</span>
+            </div>
+          </div>
+
+          <div class="circuit-stats">
+            <div class="circuit-stat">
+              <div class="stat-label">Circuit Length</div>
+              <div class="stat-value"><span id="circuit-length">—</span><span class="stat-unit"> km</span></div>
+            </div>
+            <div class="circuit-stat">
+              <div class="stat-label">Race Distance</div>
+              <div class="stat-value"><span id="race-distance">—</span><span class="stat-unit"> km</span></div>
+            </div>
+            <div class="circuit-stat">
+              <div class="stat-label">Number of Laps</div>
+              <div class="stat-value"><span id="num-laps">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Results -->
+        <section class="results-panel">
+
+          <div class="results-panel-header">
+            <div class="session-tabs">
+              <button class="session-tab active" data-session="race">RACE</button>
+              <button class="session-tab" data-session="sprint" id="sprint-tab" style="display:none">SPRINT</button>
+            </div>
+            <span id="results-title" class="results-title">RACE RESULT</span>
+          </div>
+
+          <div class="results-col-header">
+            <div>POS</div>
+            <div class="col-left">DRIVER</div>
+            <div>TEAM</div>
+            <div>TIME</div>
+            <div>LAPS</div>
+            <div>PITS</div>
+            <div>PTS</div>
+          </div>
+
+          <div class="results-viewport">
+            <div class="results-page active" id="page-1"></div>
+            <div class="results-page" id="page-2"></div>
+          </div>
+
+          <div class="page-indicators">
+            <div class="page-dot active" id="dot-1" title="Positions 1–11"></div>
+            <div class="page-dot" id="dot-2" title="Positions 12–22"></div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
